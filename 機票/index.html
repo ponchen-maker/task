@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyCompare 機票比價系統 - 比較各大航空公司價格，追蹤全年價格趨勢，在最佳時機購買機票">
+  <title>SkyCompare ✈️ 機票比價系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="app-header">
+    <nav class="nav-container">
+      <div class="logo" id="logo">
+        <span class="logo-icon">✈️</span>
+        <span class="logo-text">Sky<span class="logo-accent">Compare</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#search" class="nav-link active" data-section="search">搜尋航班</a>
+        <a href="#trends" class="nav-link" data-section="trends">價格趨勢</a>
+        <a href="#alerts" class="nav-link" data-section="alerts">價格警示</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">找到最划算的機票</h1>
+      <p class="hero-subtitle">比較各大航空公司價格，追蹤全年趨勢，在最佳時機出手</p>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section id="search" class="section">
+    <div class="container">
+      <div class="search-card glass-card" id="search-card">
+        <!-- Trip Type Toggle -->
+        <div class="trip-type-toggle" id="trip-type-toggle">
+          <button class="trip-btn active" data-type="roundtrip" id="btn-roundtrip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18"/>
+            </svg>
+            來回
+          </button>
+          <button class="trip-btn" data-type="oneway" id="btn-oneway">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+            單程
+          </button>
+        </div>
+
+        <!-- Search Form -->
+        <form id="search-form" class="search-form">
+          <div class="form-row">
+            <div class="form-group" id="fg-from">
+              <label for="from-input">出發地</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/>
+                </svg>
+                <input type="text" id="from-input" placeholder="台北 (TPE)" value="台北 (TPE)" autocomplete="off">
+              </div>
+            </div>
+
+            <button type="button" class="swap-btn" id="swap-btn" title="交換出發地與目的地">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18"/>
+              </svg>
+            </button>
+
+            <div class="form-group" id="fg-to">
+              <label for="to-input">目的地</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+                <input type="text" id="to-input" placeholder="輸入目的地城市或國家" list="destinations-list" autocomplete="off">
+                <datalist id="destinations-list"></datalist>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" id="fg-depart">
+              <label for="depart-date">出發日期</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <input type="date" id="depart-date">
+              </div>
+            </div>
+
+            <div class="form-group" id="fg-return">
+              <label for="return-date">回程日期</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <input type="date" id="return-date">
+              </div>
+            </div>
+
+            <div class="form-group" id="fg-passengers">
+              <label for="passengers">乘客人數</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <select id="passengers">
+                  <option value="1">1 位乘客</option>
+                  <option value="2">2 位乘客</option>
+                  <option value="3">3 位乘客</option>
+                  <option value="4">4 位乘客</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="search-submit" id="search-submit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            搜尋航班
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-spinner">
+      <div class="spinner-plane">✈️</div>
+      <p class="loading-text">正在搜尋最優惠的機票...</p>
+      <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <section id="results" class="section hidden">
+    <div class="container">
+      <div class="results-header">
+        <h2 id="results-title" class="section-title">搜尋結果</h2>
+        <div class="sort-controls" id="sort-controls">
+          <span class="sort-label">排序：</span>
+          <button class="sort-btn active" data-sort="price" id="sort-price">最低價格</button>
+          <button class="sort-btn" data-sort="duration" id="sort-duration">最短時間</button>
+          <button class="sort-btn" data-sort="departure" id="sort-departure">最早出發</button>
+        </div>
+      </div>
+
+      <!-- Price Summary Bar -->
+      <div class="price-summary glass-card" id="price-summary">
+        <div class="price-stat">
+          <span class="price-stat-label">最低價</span>
+          <span class="price-stat-value low" id="stat-lowest">-</span>
+        </div>
+        <div class="price-stat">
+          <span class="price-stat-label">平均價</span>
+          <span class="price-stat-value" id="stat-average">-</span>
+        </div>
+        <div class="price-stat">
+          <span class="price-stat-label">最高價</span>
+          <span class="price-stat-value high" id="stat-highest">-</span>
+        </div>
+        <div class="price-stat">
+          <span class="price-stat-label">價格狀態</span>
+          <span class="price-stat-value" id="stat-status">-</span>
+        </div>
+      </div>
+
+      <!-- Flight Cards -->
+      <div id="flight-results" class="flight-results"></div>
+    </div>
+  </section>
+
+  <!-- Price Trends Section -->
+  <section id="trends" class="section hidden">
+    <div class="container">
+      <h2 class="section-title">📊 全年價格趨勢</h2>
+      <p class="section-desc">查看這條航線過去一年的價格變化，掌握最佳購票時機</p>
+
+      <div class="trends-card glass-card">
+        <div class="chart-header">
+          <div class="chart-route" id="chart-route">-</div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot low"></span>低點</span>
+            <span class="legend-item"><span class="legend-dot avg"></span>平均</span>
+            <span class="legend-item"><span class="legend-dot high"></span>高點</span>
+            <span class="legend-item"><span class="legend-dot current"></span>目前</span>
+          </div>
+        </div>
+        <div class="chart-container" id="chart-container">
+          <canvas id="price-chart" width="900" height="350"></canvas>
+        </div>
+        <div class="chart-insights" id="chart-insights"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alerts Section -->
+  <section id="alerts" class="section hidden">
+    <div class="container">
+      <h2 class="section-title">🔔 價格警示</h2>
+      <p class="section-desc">設定價格提醒，當機票價格達到你的目標時通知你</p>
+
+      <div class="alerts-grid">
+        <!-- Alert Setup Card -->
+        <div class="alert-setup glass-card">
+          <h3>建立新的價格警示</h3>
+          <form id="alert-form" class="alert-form">
+            <div class="form-group">
+              <label for="alert-route">航線</label>
+              <input type="text" id="alert-route" placeholder="例如：台北 → 東京" readonly>
+            </div>
+            <div class="form-group">
+              <label for="alert-target-price">目標價格 (TWD)</label>
+              <input type="number" id="alert-target-price" placeholder="輸入你期望的價格" min="0">
+            </div>
+            <div class="form-group">
+              <label for="alert-type">提醒類型</label>
+              <select id="alert-type">
+                <option value="below">低於目標價格時通知</option>
+                <option value="above">高於目標價格時通知</option>
+                <option value="drop">價格下跌超過 10% 時通知</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="alert-email">通知信箱</label>
+              <input type="email" id="alert-email" placeholder="your@email.com">
+            </div>
+            <button type="submit" class="alert-submit" id="alert-submit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              建立警示
+            </button>
+          </form>
+        </div>
+
+        <!-- Active Alerts -->
+        <div class="active-alerts glass-card">
+          <h3>已設定的警示</h3>
+          <div id="alerts-list" class="alerts-list">
+            <div class="empty-alerts">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <p>目前沒有設定任何價格警示</p>
+              <p class="empty-hint">搜尋航班後再來設定吧！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notification Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer id="app-footer">
+    <div class="container footer-content">
+      <p>SkyCompare ✈️ — 機票比價系統 Demo</p>
+      <p class="footer-note">價格資料為模擬數據，僅供展示用途</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
